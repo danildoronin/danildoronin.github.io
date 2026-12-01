@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Данил — Путешествия</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА -->
+    <div class="top-bar">
+        <div class="site-name">
+            <a href="index.html" class="home">Страница Данила</a>
+        </div>
+        <div class="search">
+            <input type="text" placeholder="Поиск">
+        </div>
+        <div class="lang-switch">
+            <a href="#" class="active">Русский</a> <a href="#"></a>
+        </div>
+    </div>
+    <!-- ДЕКОРАТИВНЫЕ ФОТО ПО КРАЯМ -->
+    <img src="BG-photo/Group2131330248(1).png" alt="" class="edge-photo edge-photo-left">
+    <img src="BG-photo/rightbg.png" alt="" class="edge-photo edge-photo-right">
+    <div class="main-wrapper">
+        <h1>Путешествую</h1>
+
+        <div class="travel-layout">
+
+            <!-- ЛЕВАЯ ЧАСТЬ: колонки с городами -->
+            <div class="column-travel">
+
+                <div class="left-column">
+                    <p><a href="" data-type="country">Турция</a></p>
+                    <p><a href="" data-type="country">Египет</a></p>
+                    <p><a href="" data-type="region">Крым</a></p>
+                    <!--<p><a href="" data-type="city,region">Новосибирск</a></p>-->
+                    <p><a href="" data-type="city,region">Воронеж</a></p>
+                    <p><a href="" data-type="country">Абхазия</a></p>
+                    <p><a href="" data-type="country">Россия</a></p>
+                    <p><a href="" data-type="city,region">Волгоград</a></p>
+                    <p><a href="" data-type="city">Азов</a></p>
+                </div>
+
+                <div class="left-column">
+                    <p><a href="" data-type="country">Украина</a></p>
+                    <p><a href="" data-type="country">Беларусь</a></p>
+                    <p><a href="" data-type="city,region">Ростов-на-Дону</a></p>
+                    <p><a href="" data-type="city,region">Санкт-Петербург</a></p>
+                    <p><a href="" data-type="city,region">Липецк</a></p>
+                    <p><a href="" data-type="city,region">Севастополь</a></p>
+                    <p><a href="" data-type="city">Симферополь</a></p>
+                    <p><a href="" data-type="city">Ялта</a></p>
+                    <p><a href="">Новый Афон</a></p>
+                    <p><a href="" data-type="">Шарм-Эш-Шейх</a></p>
+
+                </div>
+
+                <div class="left-column">
+                    <!--<p><a href="" data-type="country">Китай</a></p>-->
+                    <p><a href="" data-type="country">Болгария</a></p>
+                    <!--<p><a href="" data-type="city,region">Екатеринбург</a></p>-->
+                    <p><a href="" data-type="city,region">Краснодар</a></p>
+                    <p><a href="" data-type="city">Гродно</a></p>
+                    <p><a href="" data-type="city,region">Ярославль</a></p>
+                    <p><a href="" data-type="city,region">Брянск</a></p>
+                    <p><a href="" data-type="city">Сочи</a></p>
+                    <p><a href="" data-type="city,region">Казань</a></p>
+
+                </div>
+
+                <div class="left-column">
+                    <p><a href="" data-type="city,region">Норильск</a></p>
+                    <p><a href="" data-type="city,region">Москва</a></p>
+                    <p><a href="" data-type="city,region">Нижний Новгород</a></p>
+                    <p><a href="" data-type="city">Минск</a></p>
+                    <p><a href="">Талнах</a></p>
+                    <p><a href="" data-type="city">Горячий ключ</a></p>
+                    <p><a href="" data-type="city">Геленджик</a></p>
+                    <p><a href="" data-type="city">Новороссийск</a></p>
+                    <p><a href="" data-type="city">Анапа</a></p>
+                </div>
+
+            </div>
+
+            <!-- ПРАВАЯ ЧАСТЬ: карточки с метриками -->
+            <div class="metrics-sidebar">
+                <div class="metric-card">
+                    <span class="metric-label">Страны</span>
+                    <span class="metric-value" id="count-countries">0/200</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Города России</span>
+                    <span class="metric-value" id="count-cities">0/200</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Области России</span>
+                    <span class="metric-value" id="count-regions">0/200</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Штаты США</span>
+                    <span class="metric-value" id="count-states">0/50</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+    <!-- СКРИПТ: считает ссылки по категориям -->
+    <script>
+        const links = document.querySelectorAll('a[data-type]');
+
+        let countries = 0;
+        let cities = 0;
+        let regions = 0;
+        let states = 0;
+
+        links.forEach(link => {
+            const types = link.getAttribute('data-type').split(',');
+
+            types.forEach(type => {
+                type = type.trim(); // убираем пробелы
+                if (type === 'country') countries++;
+                if (type === 'city') cities++;
+                if (type === 'region') regions++;
+                if (type === 'state') states++;
+            });
+        });
+
+        document.getElementById('count-countries').textContent = countries + '/203';
+        document.getElementById('count-cities').textContent = cities + '/160';
+        document.getElementById('count-regions').textContent = regions + '/89';
+        document.getElementById('count-states').textContent = states + '/50';
+    </script>
+
+</body>
+
+</html>
