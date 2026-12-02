@@ -101,12 +101,13 @@ body {
 /* Нижние фото */
 .edge-photo-bottom-left {
     position: fixed;
-    left: -10px;
+    left: -40px;
     top: auto;
-    bottom: 0;
-    width: 100px;
-    height: 150px;
+    bottom: -200px;
+    width: 250px;
+    height: 350px;
     object-fit: cover;
+    transform: rotate(25deg);
     z-index: 1;
 }
 
@@ -119,7 +120,6 @@ body {
     height: 200px;
     object-fit: cover;
     transform: rotate(20deg);
-    ;
     z-index: 1;
 }
 
@@ -269,7 +269,7 @@ body {
 }
 
 .column-travel a {
-    color: #6600cc;
+    color: #3f4cff;
     text-decoration: underline;
 }
 
@@ -318,6 +318,18 @@ footer a {
     color: #0066cc;
     text-decoration: none;
 }
+
+/*--- КАРТА---*/
+.map-container {
+    width: 100%;
+    height: 500px;
+    margin: 30px 0;
+    background: #D6EAF8;  /* цвет океана как на референсе */
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
 
 /* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
 @media (max-width: 768px) {
@@ -375,27 +387,31 @@ footer a {
         text-decoration: underline;
     }
 
+    .column-travel {
+        grid-template-columns: 1fr;
+        gap: 0px;
+    }
+
+    .column-travel a {
+        font-size: 14px;
+        word-wrap: break-word;
+    }
+
      /* Фото закреплены в начале страницы, при скролле уходят вверх */
     .edge-photo-left {
         position: absolute;
         top: 0;
-        left: 0;
-        width: 120px;
-        height: 200px;
+        left: -115px;
+        width: 200px;
+        height: 400px;
         object-fit: cover;
         transform: translateX(-40%);
+        transform: rotate(8deg);
         z-index: 1;
     }
 
-    .edge-photo-right {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 100px;
-        height: 180px;
-        object-fit: cover;
-        transform: translateX(40%);
-        z-index: 1;
+   .edge-photo-right {
+        display: none;
     }
 
     .edge-photo-bottom-left,
@@ -444,8 +460,8 @@ footer a {
     .right-column {
         border-left: none;
         padding-left: 0;
-        border-top: 1px solid #000;
-        padding-top: 20px;
+        border-top: 0px solid #000;
+        padding-top: 0px;
     }
 
     .player-content {
@@ -458,6 +474,89 @@ footer a {
         height: auto;
     }
 }
+
+/* ===== БЛОГ ===== */
+.blog-filters {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 30px 0;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    background: #fff8d8;
+    border: 1px solid #e0d8b0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background: #f0e8c0;
+}
+
+.filter-btn.active {
+    background: #0066cc;
+    color: #fff;
+    border-color: #0066cc;
+}
+
+.blog-post {
+    background: #fff8d8;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-left: 3px solid #7e7e7e;
+}
+
+.post-date {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.post-title {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.post-excerpt {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.post-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: #e6d7bc;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Мобильная версия блога */
+@media (max-width: 768px) {
+    .blog-filters {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 10px;
+    }
+    
+    .filter-btn {
+        flex-shrink: 0;
+    }
+}
+
+
 /* ===== ПОПАП ПЛЕЕРА ===== */
 .player-modal {
     display: none;

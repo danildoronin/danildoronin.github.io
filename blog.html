@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <title>Данил — Путешествия</title>
+</head>
+
+<body>
+
+    <!-- ШАПКА -->
+    <div class="top-bar">
+        <div class="site-name">
+            <a href="index.html" class="home">Страница Данила</a>
+        </div>
+        <div class="search">
+            <input type="text" id="blog-search" placeholder="Поиск по блогу...">
+        </div>
+        <div class="lang-switch">
+            <a href="#" class="active">Русский</a> <a href="#"></a>
+        </div>
+    </div>
+
+    <!-- ДЕКОРАТИВНЫЕ ФОТО ПО КРАЯМ -->
+    <img src="BG-photo/Group2131330248(1).png" alt="" class="edge-photo edge-photo-left">
+    <img src="BG-photo/rightbg.png" alt="" class="edge-photo edge-photo-right">
+
+    <div class="main-wrapper">
+        <div class="content">
+
+            <!-- ЛЕВАЯ КОЛОНКА -->
+            <div class="left-column">
+                <h1>Блог</h1>
+
+                <!-- ФИЛЬТРЫ ПО КАТЕГОРИЯМ -->
+                <div class="blog-filters">
+                    <button class="filter-btn active" data-category="all">Все</button>
+                    <button class="filter-btn" data-category="travel">Путешествия</button>
+                    <button class="filter-btn" data-category="thoughts">Мысли</button>
+                    <button class="filter-btn" data-category="photo">Фото</button>
+                </div>
+
+                <!-- СПИСОК ПОСТОВ -->
+                <div class="blog-posts">
+
+                    <!-- ПОСТ 1 -->
+                    <article class="blog-post" data-category="travel">
+                        <div class="post-date">2 декабря 2026</div>
+                        <h2 class="post-title">Пекин: первые впечатления</h2>
+                        <div class="post-excerpt">
+                            Прилетел в Пекин. Город огромный, шумный, но интересный. Запретный город впечатлил масштабом. 
+                            Местная еда — это отдельная история, обязательно попробую утку по-пекински.
+                        </div>
+                        <div class="post-tags">
+                            <span class="tag">Китай</span>
+                            <span class="tag">Азия</span>
+                        </div>
+                    </article>
+
+                    <!-- ПОСТ 2 -->
+                    <article class="blog-post" data-category="photo">
+                        <div class="post-date">28 ноября 2026</div>
+                        <h2 class="post-title">Фотоохота в Екатеринбурге</h2>
+                        <div class="post-excerpt">
+                            Прогулялся по центру города с камерой. Нашёл несколько интересных граффити и старых дворов. 
+                            Свет был отличный — закатное солнце.
+                        </div>
+                        <div class="post-tags">
+                            <span class="tag">Фотография</span>
+                            <span class="tag">Россия</span>
+                        </div>
+                    </article>
+
+                    <!-- ПОСТ 3 -->
+                    <article class="blog-post" data-category="thoughts">
+                        <div class="post-date">20 ноября 2026</div>
+                        <h2 class="post-title">Зачем я веду этот блог</h2>
+                        <div class="post-excerpt">
+                            Решил фиксировать свои путешествия и мысли. Не для лайков, а для себя — чтобы потом перечитывать 
+                            и вспоминать, как это было.
+                        </div>
+                        <div class="post-tags">
+                            <span class="tag">Мысли</span>
+                        </div>
+                    </article>
+
+                    <!-- ПОСТ 4 -->
+                    <article class="blog-post" data-category="life">
+                        <div class="post-date">15 ноября 2026</div>
+                        <h2 class="post-title">Новый проект на работе</h2>
+                        <div class="post-excerpt">
+                            Начал интересный проект. Пока не могу рассказывать детали, но скоро покажу результат. 
+                            Работаю с новой технологией, разбираюсь.
+                        </div>
+                        <div class="post-tags">
+                            <span class="tag">Работа</span>
+                            <span class="tag">Проекты</span>
+                        </div>
+                    </article>
+
+                    <!-- ПОСТ 5 -->
+                    <article class="blog-post" data-category="travel">
+                        <div class="post-date">10 ноября 2026</div>
+                        <h2 class="post-title">Турция: Анталия и окрестности</h2>
+                        <div class="post-excerpt">
+                            Провёл неделю в Анталии. Море тёплое, еда вкусная, люди дружелюбные. 
+                            Съездил в старый город — очень атмосферно.
+                        </div>
+                        <div class="post-tags">
+                            <span class="tag">Турция</span>
+                            <span class="tag">Море</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА -->
+            <div class="right-column">
+
+                <div class="nav-section">
+                    <h3>Категории</h3>
+                    <a href="#" data-filter="travel">Путешествия (2)</a>
+                    <a href="#" data-filter="thoughts">Мысли (1)</a>
+                    <a href="#" data-filter="photo">Фото (1)</a>
+                    <a href="#" data-filter="life">Жизнь (1)</a>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Последние посты</h3>
+                    <a href="#">Пекин: первые впечатления</a>
+                    <a href="#">Фотоохота в Екатеринбурге</a>
+                    <a href="#">Зачем я веду этот блог</a>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Обо мне</h3>
+                    <p style="font-size: 14px; line-height: 1.5;">
+                        Путешествую, фотографирую, работаю. Здесь пишу о том, что вижу и думаю.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <p>© 2026 Данил. Все фото мои.</p>
+        <p><a href="https://t.me/dexterlide">Написать мне</a></p>
+    </footer>
+
+    <!--нижние фото для мобильных-->
+    <img src="BG-photo/leftdownbg.png" alt="" class="edge-photo-bottom-left">
+    <img src="BG-photo/rightdownbg.png" alt="" class="edge-photo-bottom-right">
+
+    <!-- СКРИПТ: поиск и фильтры -->
+    <script>
+        // Поиск по блогу
+        const searchInput = document.getElementById('blog-search');
+        const posts = document.querySelectorAll('.blog-post');
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            
+            posts.forEach(post => {
+                const title = post.querySelector('.post-title').textContent.toLowerCase();
+                const excerpt = post.querySelector('.post-excerpt').textContent.toLowerCase();
+                const tags = post.querySelector('.post-tags').textContent.toLowerCase();
+                
+                if (title.includes(query) || excerpt.includes(query) || tags.includes(query)) {
+                    post.style.display = 'block';
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+        });
+
+        // Фильтры по категориям
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                
+                posts.forEach(post => {
+                    if (category === 'all' || post.getAttribute('data-category') === category) {
+                        post.style.display = 'block';
+                    } else {
+                        post.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Клики по категориям в правой колонке
+        const categoryLinks = document.querySelectorAll('.right-column a[data-filter]');
+        
+        categoryLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.getAttribute('data-filter');
+                
+                const targetBtn = document.querySelector(`.filter-btn[data-category="${category}"]`);
+                if (targetBtn) {
+                    targetBtn.click();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

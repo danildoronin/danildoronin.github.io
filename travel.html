@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Данил — Путешествия</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
+    <title>Данил — Путешествия</title>
 </head>
 
 <body>
@@ -22,11 +23,16 @@
             <a href="#" class="active">Русский</a> <a href="#"></a>
         </div>
     </div>
+
     <!-- ДЕКОРАТИВНЫЕ ФОТО ПО КРАЯМ -->
-    <img src="BG-photo/Group2131330248(1).png" alt="" class="edge-photo edge-photo-left">
+    <!-- <img src="BG-photo/Group2131330248(1).png" alt="" class="edge-photo edge-photo-left">-->
     <img src="BG-photo/rightbg.png" alt="" class="edge-photo edge-photo-right">
+
     <div class="main-wrapper">
         <h1>Путешествую</h1>
+
+        <!-- РЕАЛИСТИЧНАЯ КАРТА МИРА -->
+        <div id="world-map" class="map-container"></div>
 
         <div class="travel-layout">
 
@@ -34,20 +40,21 @@
             <div class="column-travel">
 
                 <div class="left-column">
-                    <p><a href="" data-type="country">Турция</a></p>
-                    <p><a href="" data-type="country">Египет</a></p>
+                    <p><a href="" data-type="country" data-iso="TR">Турция</a></p>
+                    <p><a href="" data-type="country" data-iso="EG">Египет</a></p>
                     <p><a href="" data-type="region">Крым</a></p>
-                    <!--<p><a href="" data-type="city,region">Новосибирск</a></p>-->
                     <p><a href="" data-type="city,region">Воронеж</a></p>
-                    <p><a href="" data-type="country">Абхазия</a></p>
-                    <p><a href="" data-type="country">Россия</a></p>
+                    <p><a href="" data-type="country" data-iso="GE">Абхазия</a></p>
+                    <p><a href="" data-type="country" data-iso="RU">Россия</a></p>
                     <p><a href="" data-type="city,region">Волгоград</a></p>
                     <p><a href="" data-type="city">Азов</a></p>
+                    <p><a href="" data-type="city">Казань</a></p>
+                    <p><a href="" data-type="city">Варна</a></p>
                 </div>
 
                 <div class="left-column">
-                    <p><a href="" data-type="country">Украина</a></p>
-                    <p><a href="" data-type="country">Беларусь</a></p>
+                    <p><a href="" data-type="country" data-iso="UA">Украина</a></p>
+                    <p><a href="" data-type="country" data-iso="BY">Беларусь</a></p>
                     <p><a href="" data-type="city,region">Ростов-на-Дону</a></p>
                     <p><a href="" data-type="city,region">Санкт-Петербург</a></p>
                     <p><a href="" data-type="city,region">Липецк</a></p>
@@ -56,20 +63,18 @@
                     <p><a href="" data-type="city">Ялта</a></p>
                     <p><a href="">Новый Афон</a></p>
                     <p><a href="" data-type="">Шарм-Эш-Шейх</a></p>
-
                 </div>
 
                 <div class="left-column">
-                    <!--<p><a href="" data-type="country">Китай</a></p>-->
-                    <p><a href="" data-type="country">Болгария</a></p>
-                    <!--<p><a href="" data-type="city,region">Екатеринбург</a></p>-->
+                    <p><a href="" data-type="country" data-iso="BG">Болгария</a></p>
                     <p><a href="" data-type="city,region">Краснодар</a></p>
                     <p><a href="" data-type="city">Гродно</a></p>
                     <p><a href="" data-type="city,region">Ярославль</a></p>
                     <p><a href="" data-type="city,region">Брянск</a></p>
                     <p><a href="" data-type="city">Сочи</a></p>
                     <p><a href="" data-type="city,region">Казань</a></p>
-
+                    <p><a href="" data-type="city">Анталия</a></p>
+                    <p><a href="" data-type="city">Судак</a></p>
                 </div>
 
                 <div class="left-column">
@@ -90,15 +95,15 @@
             <div class="metrics-sidebar">
                 <div class="metric-card">
                     <span class="metric-label">Страны</span>
-                    <span class="metric-value" id="count-countries">0/200</span>
+                    <span class="metric-value" id="count-countries">0/203</span>
                 </div>
                 <div class="metric-card">
                     <span class="metric-label">Города России</span>
-                    <span class="metric-value" id="count-cities">0/200</span>
+                    <span class="metric-value" id="count-cities">0/178</span>
                 </div>
                 <div class="metric-card">
                     <span class="metric-label">Области России</span>
-                    <span class="metric-value" id="count-regions">0/200</span>
+                    <span class="metric-value" id="count-regions">0/89</span>
                 </div>
                 <div class="metric-card">
                     <span class="metric-label">Штаты США</span>
@@ -109,9 +114,11 @@
         </div>
     </div>
 
-
-
-
+    <!-- БИБЛИОТЕКА КАРТЫ (amCharts) -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
 
     <!-- СКРИПТ: считает ссылки по категориям -->
     <script>
@@ -126,7 +133,7 @@
             const types = link.getAttribute('data-type').split(',');
 
             types.forEach(type => {
-                type = type.trim(); // убираем пробелы
+                type = type.trim();
                 if (type === 'country') countries++;
                 if (type === 'city') cities++;
                 if (type === 'region') regions++;
@@ -135,10 +142,193 @@
         });
 
         document.getElementById('count-countries').textContent = countries + '/203';
-        document.getElementById('count-cities').textContent = cities + '/160';
+        document.getElementById('count-cities').textContent = cities + '/178';
         document.getElementById('count-regions').textContent = regions + '/89';
         document.getElementById('count-states').textContent = states + '/50';
     </script>
+
+    <!-- СКРИПТ: рисует карту -->
+    <script>
+    // ===== СЛОВАРЬ КООРДИНАТ ГОРОДОВ =====
+    const cityCoords = {
+        'Воронеж': [51.66, 39.20],
+        'Волгоград': [48.71, 44.51],
+        'Азов': [47.11, 39.43],
+        'Казань': [55.79, 49.11],
+        'Варна': [43.21, 27.91],
+        'Ростов-на-Дону': [47.24, 39.71],
+        'Санкт-Петербург': [59.93, 30.31],
+        'Липецк': [52.61, 39.59],
+        'Севастополь': [44.62, 33.53],
+        'Симферополь': [44.95, 34.10],
+        'Ялта': [44.50, 34.17],
+        'Новый Афон': [43.08, 40.82],
+        'Шарм-Эш-Шейх': [27.91, 34.33],
+        'Краснодар': [45.04, 38.98],
+        'Гродно': [53.68, 23.83],
+        'Ярославль': [57.63, 39.87],
+        'Брянск': [53.25, 34.37],
+        'Сочи': [43.60, 39.73],
+        'Анталия': [36.90, 30.70],
+        'Судак': [44.85, 34.97],
+        'Норильск': [69.35, 88.20],
+        'Москва': [55.75, 37.62],
+        'Нижний Новгород': [56.30, 44.00],
+        'Минск': [53.90, 27.57],
+        'Талнах': [69.57, 88.37],
+        'Горячий ключ': [44.61, 39.13],
+        'Геленджик': [44.61, 38.08],
+        'Новороссийск': [44.72, 37.77],
+        'Анапа': [44.89, 37.32],
+        'Крым': [45.00, 34.00]
+    };
+
+    am5.ready(function () {
+        var root = am5.Root.new("world-map");
+        root.setThemes([am5themes_Animated.new(root)]);
+
+        var chart = root.container.children.push(
+            am5map.MapChart.new(root, {
+                panX: "translateX",
+                panY: "translateY",
+                projection: am5map.geoMercator(),
+                homeGeoPoint: { latitude: 30, longitude: 40 }
+            })
+        );
+
+        // ===== Собираем посещённые СТРАНЫ =====
+        var visitedCountries = [];
+        document.querySelectorAll('a[data-type="country"][data-iso]').forEach(link => {
+            var code = link.getAttribute('data-iso');
+            if (code && visitedCountries.indexOf(code) === -1) {
+                visitedCountries.push(code);
+            }
+        });
+
+        var polygonSeries = chart.series.push(
+            am5map.MapPolygonSeries.new(root, {
+                geoJSON: am5geodata_worldLow,
+                exclude: ["AQ"]
+            })
+        );
+
+        polygonSeries.mapPolygons.template.setAll({
+            tooltipText: "{name}",
+            fill: am5.color(0xE8B4B8),
+            stroke: am5.color(0xFFFFFF),
+            strokeWidth: 0.5
+        });
+
+        polygonSeries.mapPolygons.template.adapters.add("fill", function (fill, target) {
+            var id = target.dataItem.dataContext.id;
+            if (visitedCountries.indexOf(id) !== -1) {
+                return am5.color(0xC47A7A);
+            }
+            return fill;
+        });
+
+        // ===== АБХАЗИЯ (кастомный полигон) =====
+        var abkhaziaSeries = chart.series.push(
+            am5map.MapPolygonSeries.new(root, {
+                geoJSON: {
+                    "type": "FeatureCollection",
+                    "features": [{
+                        "type": "Feature",
+                        "properties": { "name": "Abhazia" },
+                        "geometry": {
+                            "type": "Polygon",
+                            "coordinates": [[
+                                [40.00, 43.50], [40.30, 43.60], [40.60, 43.55],
+                                [40.90, 43.45], [41.10, 43.30], [41.05, 43.15],
+                                [40.80, 43.05], [40.50, 43.00], [40.20, 43.10],
+                                [40.00, 43.30], [40.00, 43.50]
+                            ]]
+                        }
+                    }]
+                }
+            })
+        );
+
+        abkhaziaSeries.mapPolygons.template.setAll({
+            fill: am5.color(0xC47A7A),
+            stroke: am5.color(0xFFFFFF),
+            strokeWidth: 0.5,
+            tooltipText: "{name}"
+        });
+
+        // Флажки 🚩 на посещённых СТРАНАХ
+        var countrySeries = chart.series.push(am5map.MapPointSeries.new(root, {}));
+
+        visitedCountries.forEach(code => {
+            var country = polygonSeries.getDataItemById(code);
+            if (country) {
+                var centroid = am5map.getGeoCentroid(country.dataContext.geometry);
+                countrySeries.data.push({
+                    geometry: { type: "Point", coordinates: [centroid.longitude, centroid.latitude] },
+                    name: country.dataContext.name
+                });
+            }
+        });
+
+        countrySeries.bullets.push(function () {
+            return am5.Bullet.new(root, {
+                sprite: am5.Label.new(root, {
+                    text: "🚩",
+                    fontSize: 14,
+                    centerY: am5.p50,
+                    centerX: am5.p50,
+                    cursorOverStyle: "pointer"
+                })
+            });
+        });
+
+        // Тултипы для флажков стран
+        countrySeries.set("tooltip", am5.Tooltip.new(root, {
+            label: "{name}"
+        }));
+
+        // ===== Собираем посещённые ГОРОДА =====
+        var visitedCities = new Set();
+        document.querySelectorAll('a').forEach(link => {
+            var name = link.textContent.trim();
+            if (cityCoords[name]) {
+                visitedCities.add(name);
+            }
+        });
+
+        var citySeries = chart.series.push(am5map.MapPointSeries.new(root, {}));
+
+        visitedCities.forEach(name => {
+            var coords = cityCoords[name];
+            citySeries.data.push({
+                geometry: { type: "Point", coordinates: [coords[1], coords[0]] },
+                name: name
+            });
+        });
+
+        // Булавки 📍 на посещённых ГОРОДАХ
+        citySeries.bullets.push(function () {
+            return am5.Bullet.new(root, {
+                sprite: am5.Label.new(root, {
+                    text: "📍",
+                    fontSize: 16,
+                    centerY: am5.p100,
+                    centerX: am5.p50,
+                    cursorOverStyle: "pointer"
+                })
+            });
+        });
+
+        // Тултипы для булавок городов
+        citySeries.set("tooltip", am5.Tooltip.new(root, {
+            label: "{name}"
+        }));
+
+        chart.set("zoomControl", am5map.ZoomControl.new(root, {}));
+    });
+</script>
+
+
 
 </body>
 
