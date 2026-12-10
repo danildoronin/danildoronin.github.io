@@ -168,6 +168,10 @@ body {
     font-size: 20px;
 }
 
+.h3 {
+    margin-top: 40px;
+}
+
 /* Блок "Где я нахожусь" */
 .where-am-i {
     background: #fff8d8;
